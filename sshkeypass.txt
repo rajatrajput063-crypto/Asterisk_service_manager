@@ -1,0 +1,13 @@
+(add sshkey login server with public key)
+
+ssh-keygen -t rsa
+
+cat /root/.ssh/id_rsa      <-- Private Key
+cat /root/.ssh/id_rsa.pub  <-- Public Key
+
+cat ~/.ssh/id_rsa.pub | ssh root@192.168.31.48 "mkdir -p ~/.ssh && chmod 700 ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
+
+
+add in script
+
+scp /var/www/html/SQL/convoxccs3_`date '+%Y-%m-%d'`.sql.zip root@192.168.31.48:/var/www/html/SQL/

@@ -1,0 +1,13 @@
+on web server
+cat /root/asm_key.pub
+cat /root/asm_key
+
+on new server
+
+mkdir -p /root/.ssh
+chmod 700 /root/.ssh
+echo "add web server public key" >> /root/.ssh/authorized_keys
+chmod 600 /root/.ssh/authorized_keys
+
+after this on web server
+ssh-keyscan -H 192.168.31.42 >> /var/www/html/service/aana/data/php-dashboard/known_hosts
